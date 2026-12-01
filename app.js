@@ -59,6 +59,17 @@ function donut(bc, tot) {
     });
     return `<div class="card"><h3>Despesas por categoria</h3><div class="cd"><svg viewBox="0 0 42 42" width="190" height="190">${s}<text x="21" y="21.5" text-anchor="middle" font-size="3.6" font-weight="700" style="fill:var(--tx)">${F(tot)}</text></svg></div>` + e.map(([k, v]) => `<div class="lg"><span class="dot" style="background:${(C[k]||C.Outros)[1]}"></span><span class="g1">${(C[k]||C.Outros)[0]} ${k}</span><b>${F(v)}</b><small style="color:var(--mu);width:38px;text-align:right">${Math.round(v/tot*100)}%</small></div>`).join('') + '</div>'
 }
+let BC = {};
+
+function barUp(i) {
+    const k = i.dataset.b,
+        l = S.bud[k] || 0,
+        p = l ? (BC[k] || 0) / l * 100 : 0,
+        r = i.parentElement.parentElement,
+        o = r.querySelector('.bar');
+    if (o) o.remove();
+    if (l) r.insertAdjacentHTML('beforeend', `<div class="bar"><i style="width:${Math.min(100,p)}%;background:${p>100?'var(--r)':p>80?'#f59e0b':'var(--g)'}"></i></div>`)
+}
 
 function R() {
     const cur = S.y * 12 + S.m,
@@ -73,6 +84,7 @@ function R() {
     document.querySelectorAll('nav [data-t]').forEach(b => b.classList.toggle('on', b.dataset.t == S.tab));
     const bc = {};
     ds.forEach(x => bc[x.t.cat] = (bc[x.t.cat] || 0) + x.a);
+    BC = bc;
     let h = '';
     if (S.tab == 'home') h = donut(bc, des) + BK;
     if (S.tab == 'tx') h = '<div class="bk" style="margin-bottom:12px"><button id="rpt">📑 Relatório / Exportar</button></div>' + (its.length ? `<div class="card">${its.map(x=>row(x,cur)).join('')}</div>` : '<div class="card em">Sem lançamentos neste mês.</div>');
@@ -95,14 +107,14 @@ let FM;const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d
 function chips(){const L=FM.t=='r'?Object.keys(RC):Object.keys(C);$('#ch').innerHTML=L.map(k=>`<button data-c="${k}" class="${FM.cat==k?'s':''}" style="${FM.cat==k?'background:'+(FM.t=='r'?'#1fa971':C[k][1]):''}">${FM.t=='r'?RC[k]:C[k][0]} ${k}</button>`).join('')}
 const PAYS=['Pix','Débito','Crédito','Dinheiro','Boleto'],payOf=t=>t.t=='c'?'Crédito':t.t=='d'?(t.pay||''):'',cardOf=t=>t.t=='c'||(t.t=='d'&&t.pay=='Débito')?(t.card||''):'',tag=t=>t.t=='c'?' · Crédito '+(t.card||''):(t.t=='d'&&t.pay?' · '+t.pay+(t.pay=='Débito'&&t.card?' '+t.card:''):'');
 function ui(){FM.t=FM.k=='r'?'r':FM.pay=='Crédito'?'c':'d';$('#sh').dataset.t=FM.t;const deb=FM.k=='d'&&FM.pay=='Débito';
-$('#pgw').style.display=FM.k=='r'?'none':'';$('#cr').style.display=FM.t=='c'||deb?'flex':'none';$('#np').style.display=FM.t=='c'?'':'none';
+$('#pgw').style.display=FM.k=='r'?'none':'';$('#cr').style.display=FM.t=='c'||deb?'flex':'none';$('#np').style.display=FM.t=='c'?'':'none';$('#sh label.rc').style.display=FM.t=='c'?'none':'';
 if(FM.t=='c'&&!FM.card)FM.card=CARDS[0];
 $('#cd').innerHTML=(deb?`<option value="" ${FM.card?'':'selected'}>Conta / cartão (opcional)</option>`:'')+CARDS.map(k=>`<option ${k==FM.card?'selected':''}>${k}</option>`).join('');
 $('#pg').innerHTML=PAYS.map(k=>`<button data-pg="${k}" class="${FM.pay==k?'s':''}" style="${FM.pay==k?'background:var(--pri)':''}">${k}</button>`).join('')}
 const hd=E=>E?'<h3 style="margin:0">✎ Editar lançamento</h3>'+(E.rec||E.n>1?'<div class="lb">Atenção: a alteração vale para todos os meses deste lançamento (repetição ou parcelas).</div>':''):'';
 function recUi(c){const l=c.closest('label');l.classList.toggle('on',c.checked);l.querySelector('.st').textContent=c.checked?'✔ Ativado':'Desligado';const n=$('#np');n.disabled=c.checked;if(c.checked)n.value=1}
-function open(E){FM=E?{k:E.t=='r'?'r':'d',t:E.t,pay:E.t=='c'?'Crédito':(E.pay||''),card:E.card||'',cat:E.cat,man:true,id:E.id}:{k:'d',t:'d',pay:S.pay||'Pix',card:S.card||CARDS[0],cat:'Outros',man:false};$('#sh').dataset.t=FM.t;$('#sh').innerHTML=hd(E)+`<div class="seg"><button data-k="d">Despesa</button><button data-k="r">Receita</button></div><input id="va" inputmode="decimal" placeholder="Valor (R$) ex.: 49,90" class="big"><input id="de" placeholder="Descrição (ex.: iFood, Uber, Salário)"><div class="chips" id="ch"></div><div id="pgw"><div class="lb">Forma de pagamento</div><div class="chips" id="pg"></div></div><div class="lb">📅 Data do lançamento (pode ser de qualquer mês, inclusive futuro, para planejar)</div><input type="date" id="dt" value="${dDef()}"><div class="c" id="cr"><select id="cd"></select><input id="np" type="number" min="1" max="60" placeholder="Parcelas" value="1"></div><label class="rc" for="rec"><span>Repete todos os meses<small>Mesmo valor, todo mês, a partir da data escolhida (aluguel, salário, assinatura)</small></span><em class="st">Desligado</em><input type="checkbox" id="rec" class="sw"></label><button id="sv">${E?'Salvar alterações':'Salvar'}</button>`;chips();
-if(E){$('#va').value=String(E.v).replace('.',',');$('#de').value=E.desc;$('#dt').value=E.date;$('#np').value=E.n||1;$('#rec').checked=!!E.rec;recUi($('#rec'))}
+function open(E){FM=E?{k:E.t=='r'?'r':'d',t:E.t,pay:E.t=='c'?'Crédito':(E.pay||''),card:E.card||'',cat:E.cat,man:true,id:E.id}:{k:'d',t:'d',pay:S.pay||'Pix',card:S.card||CARDS[0],cat:'Outros',man:false};$('#sh').dataset.t=FM.t;$('#sh').innerHTML=hd(E)+`<div class="seg"><button data-k="d">Despesa</button><button data-k="r">Receita</button></div><input id="va" inputmode="decimal" placeholder="Valor (R$) ex.: 49,90" class="big"><input id="de" placeholder="Descrição (ex.: iFood, Uber, Salário)"><div class="chips" id="ch"></div><div id="pgw"><div class="lb">Forma de pagamento</div><div class="chips" id="pg"></div></div><div class="lb">📅 Data do lançamento (pode ser de qualquer mês, inclusive futuro, para planejar)</div><input type="date" id="dt" value="${dDef()}"><div class="c" id="cr"><select id="cd"></select><input id="np" type="number" min="1" max="60" placeholder="Parcelas" value="1"></div><label class="rc" for="repete"><span>🔁 Repete todos os meses<small>Mesmo valor, todo mês, a partir da data escolhida (aluguel, salário, assinatura)</small></span><em class="st">Desligado</em><input type="checkbox" id="repete" class="sw"></label><button id="sv">${E?'Salvar alterações':'Salvar'}</button>`;chips();
+if(E){$('#va').value=String(E.v).replace('.',',');$('#de').value=E.desc;$('#dt').value=E.date;$('#np').value=E.n||1;$('#repete').checked=!!E.rec;recUi($('#repete'))}
 ui();$('#m').classList.add('o')}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target.id=='m')$('#m').classList.remove('o');return}
 if(b.id=='pv'||b.id=='nx'){S.m+=b.id=='pv'?-1:1;if(S.m<0){S.m=11;S.y--}if(S.m>11){S.m=0;S.y++}R()}
@@ -114,10 +126,10 @@ else if(b.dataset.ed){const t=S.tx.find(t=>t.id==b.dataset.ed);if(t)open(t)}
 else if(b.dataset.del){if(b.classList.contains('w')){S.tx=S.tx.filter(t=>t.id!=b.dataset.del);save();R()}else{b.classList.add('w');b.textContent='Excluir?'}}
 else if(b.id=='rpt')openRep();else if(b.id=='cl')$('#m').classList.remove('o');else if(b.id=='pr')imprimir();else if(b.id=='cv')csv();else if(b.id=='ex')exportar();else if(b.id=='im')$('#fi').click();
 else if(b.id=='sv'){const raw=$('#va').value.trim(),v=raw.includes(',')?parseFloat(raw.replace(/\./g,'').replace(',','.')):parseFloat(raw),d=$('#de').value.trim();if(!(v>0)||!d||!$('#dt').value){$('#va').style.borderColor='var(--r)';return}
-const rp=FM.t!='c'&&$('#rec').checked,dt=$('#dt').value,hc=FM.t=='c'||(FM.k=='d'&&FM.pay=='Débito'),o={id:FM.id||Date.now()*1000+Math.floor(Math.random()*1000),t:FM.t,v,desc:d,cat:FM.cat,date:dt,n:FM.t=='c'?Math.max(1,+$('#np').value||1):1,card:hc?(FM.card||(FM.t=='c'?CARDS[0]:'')):'',rec:rp};if(FM.k=='d'&&FM.pay){o.pay=FM.pay;S.pay=FM.pay;S.card=FM.card||S.card}if(FM.id)S.tx=S.tx.map(t=>t.id==FM.id?o:t);else S.tx.push(o);save();$('#m').classList.remove('o');const ny=+dt.slice(0,4),nm=+dt.slice(5,7)-1;if(ny!=S.y||nm!=S.m){S.y=ny;S.m=nm;toast('Lançado em '+MS[nm]+' de '+ny)}else toast(FM.id?'Lançamento atualizado ✔':'Lançamento salvo ✔');R()}});
+const rp=FM.t!='c'&&$('#repete').checked,dt=$('#dt').value,hc=FM.t=='c'||(FM.k=='d'&&FM.pay=='Débito'),o={id:FM.id||Date.now()*1000+Math.floor(Math.random()*1000),t:FM.t,v,desc:d,cat:FM.cat,date:dt,n:FM.t=='c'?Math.max(1,+$('#np').value||1):1,card:hc?(FM.card||(FM.t=='c'?CARDS[0]:'')):'',rec:rp};if(FM.k=='d'&&FM.pay){o.pay=FM.pay;S.pay=FM.pay;S.card=FM.card||S.card}if(FM.id)S.tx=S.tx.map(t=>t.id==FM.id?o:t);else S.tx.push(o);save();$('#m').classList.remove('o');const ny=+dt.slice(0,4),nm=+dt.slice(5,7)-1;if(ny!=S.y||nm!=S.m){S.y=ny;S.m=nm;toast('Lançado em '+MS[nm]+' de '+ny)}else toast(FM.id?'Lançamento atualizado ✔':'Lançamento salvo ✔');R()}});
 function det(){if(FM.man||FM.t=='r')return;const d=($('#de').value||'').toLowerCase();const k=KW.find(x=>x[0].test(d));FM.cat=k?k[1]:'Outros'}
 document.addEventListener('input',e=>{if(e.target.id=='de'&&!FM.man){det();chips()}});
-document.addEventListener('change',e=>{if(e.target.id=='cd')FM.card=e.target.value;if(e.target.id=='rec')recUi(e.target);if(e.target.id&&e.target.id.startsWith('rp')){if(e.target.id=='rpP')$('#rpCu').style.display=e.target.value=='c'?'flex':'none';rpUp()}if(e.target.id=='fi'){importar(e.target.files[0]);e.target.value=''}if(e.target.dataset.b){S.bud[e.target.dataset.b]=+e.target.value||0;save();R()}});
+document.addEventListener('change',e=>{if(e.target.id=='cd')FM.card=e.target.value;if(e.target.id=='repete')recUi(e.target);if(e.target.id&&e.target.id.startsWith('rp')){if(e.target.id=='rpP')$('#rpCu').style.display=e.target.value=='c'?'flex':'none';rpUp()}if(e.target.id=='fi'){importar(e.target.files[0]);e.target.value=''}if(e.target.dataset.b){S.bud[e.target.dataset.b]=+e.target.value||0;save();barUp(e.target)}});
 const BK='<div class="card"><h3>💾 Backup dos dados</h3><div class="bk"><button id="ex">Exportar</button><button id="im">Importar</button></div><input type="file" id="fi" accept=".json,application/json" hidden><small style="color:var(--mu);display:block;margin-top:8px">Seus dados ficam só neste aparelho. Exporte de vez em quando e guarde o arquivo (Drive, WhatsApp ou e-mail). Para levar para outro aparelho, use Importar.</small></div>';
 let tt;function toast(m){const e=$('#ts');e.textContent=m;e.classList.add('o');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('o'),2600)}
 async function baixar(f,t){try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:t});return}}catch(e){if(e.name=='AbortError')return}
