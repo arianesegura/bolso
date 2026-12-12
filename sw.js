@@ -1,6 +1,6 @@
 // Service worker: guarda os arquivos do app para funcionar offline.
 // Ao alterar index.html, estilo.css ou app.js, aumente o número da versão abaixo (v1 -> v2).
-const CACHE = 'bolso-v10';
+const CACHE = 'bolso-v11';
 const ARQUIVOS = ['./', 'index.html', 'estilo.css', 'app.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 
 self.addEventListener('install', e => {
@@ -11,8 +11,8 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
     e.waitUntil(
         caches.keys()
-        .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
-        .then(() => self.clients.claim())
+            .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
+            .then(() => self.clients.claim())
     );
 });
 
@@ -22,10 +22,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(
         caches.match(e.request).then(hit => {
             const rede = fetch(e.request).then(r => {
-                if (r && r.ok) {
-                    const copia = r.clone();
-                    caches.open(CACHE).then(c => c.put(e.request, copia));
-                }
+                if (r && r.ok) { const copia = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copia)); }
                 return r;
             }).catch(() => hit);
             return hit || rede;
