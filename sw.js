@@ -1,6 +1,6 @@
 // Service worker: guarda os arquivos do app para funcionar offline.
 // Ao alterar index.html, estilo.css ou app.js, aumente o número da versão abaixo (v1 -> v2).
-const CACHE = 'bolso-v11';
+const CACHE = 'bolso-v12';
 const ARQUIVOS = ['./', 'index.html', 'estilo.css', 'app.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 
 self.addEventListener('install', e => {
