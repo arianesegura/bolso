@@ -13,7 +13,7 @@
 }
 
 @media(prefers-color-scheme:dark) {
-     :root:not([data-theme="light"]) {
+    :root:not([data-theme="light"]) {
         --bg: #12161d;
         --cd: #1b212b;
         --tx: #eef1f5;
@@ -447,55 +447,67 @@ label input {
 }
 
 @media print {
+
     html,
     body {
         background: #fff !important;
         color: #000 !important
     }
+
     #app,
     nav,
     #m,
     #ts {
         display: none !important
     }
+
     #rp {
         display: block;
         font: 12px/1.4 Arial, Helvetica, sans-serif;
         color: #000;
         padding: 8px
     }
+
     #rp h1 {
         font-size: 20px;
         margin: 0 0 2px
     }
+
     #rp h2 {
         font-size: 14px;
         margin: 18px 0 6px
     }
+
     #rp p {
         margin: 0 0 12px;
         color: #444
     }
+
     #rp table {
         width: 100%;
         border-collapse: collapse
     }
+
     #rp th,
     #rp td {
         border-bottom: 1px solid #ccc;
         padding: 5px 6px;
         text-align: left
     }
+
     #rp th {
         background: #eee
     }
+
     #rp .r {
         text-align: right;
         white-space: nowrap
     }
+
     #rp table.s {
         width: 50%
     }
+
     #rp tr {
         break-inside: avoid
     }
@@ -588,8 +600,8 @@ label.rc {
 }
 
 label.rc.on {
-    background: var(--g);
-    border-color: var(--g);
+    background: var(--pri);
+    border-color: var(--pri);
     color: #fff
 }
 
@@ -621,4 +633,44 @@ label.rc.on .st {
 .sh[data-t="c"] .seg [data-k="d"] {
     background: var(--r);
     color: #fff
+}
+
+#ccS {
+    background: var(--pri);
+    color: #fff;
+    border: 0;
+    border-radius: 12px;
+    padding: 14px;
+    font-weight: 700;
+    font-size: 16px;
+    width: 100%
+}
+
+.sh[data-t="g"] .seg [data-k="g"] {
+    background: var(--pri);
+    color: #fff
+}
+
+.gq {
+    color: var(--pri)
+}
+
+.pills .pill b {
+    font-size: 14px
+}
+
+@media(max-width:380px) {
+    .pills {
+        gap: 6px;
+        margin-left: 10px;
+        margin-right: 10px
+    }
+
+    .pills .pill {
+        padding: 8px 9px
+    }
+
+    .pills .pill b {
+        font-size: 12.5px
+    }
 }
