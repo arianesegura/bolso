@@ -1,3 +1,4 @@
+/* ===== Tema (claro e escuro) ===== */
 :root {
     --bg: #f3f5f9;
     --cd: #fff;
@@ -7,7 +8,6 @@
     --pri: #6c3fd1;
     --g: #1fa971;
     --r: #e5484d;
-    box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px)
 }
@@ -32,6 +32,7 @@
     --pri: #9b7bf0
 }
 
+/* ===== Base ===== */
 * {
     box-sizing: border-box
 }
@@ -40,8 +41,7 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--tx);
-    font: 15px/1.4 Arial, Helvetica, sans-serif;
-    background-color: var(--bg)
+    font: 15px/1.4 Arial, Helvetica, sans-serif
 }
 
 #app {
@@ -50,6 +50,49 @@ body {
     padding-bottom: 96px
 }
 
+main {
+    padding: 6px 14px
+}
+
+h3 {
+    margin: 2px 0 10px;
+    font-size: 15px
+}
+
+.p {
+    color: var(--g)
+}
+
+.n {
+    color: var(--r)
+}
+
+.gq {
+    color: var(--pri)
+}
+
+.big {
+    font-size: 26px;
+    font-weight: 700
+}
+
+.em {
+    text-align: center;
+    color: var(--mu);
+    padding: 30px 10px
+}
+
+.lb {
+    color: var(--mu);
+    font-size: 12px;
+    margin-bottom: 4px !important
+}
+
+button:disabled {
+    opacity: .45
+}
+
+/* ===== Cabeçalho e indicadores ===== */
 header {
     background: var(--pri);
     color: #fff;
@@ -109,38 +152,32 @@ header {
 }
 
 .pill b {
-    font-size: 16px
+    font-size: 14px
 }
 
-.p {
-    color: var(--g)
+@media(max-width:380px) {
+    .pills {
+        gap: 6px;
+        margin-left: 10px;
+        margin-right: 10px
+    }
+
+    .pills .pill {
+        padding: 8px 9px
+    }
+
+    .pills .pill b {
+        font-size: 12.5px
+    }
 }
 
-.n {
-    color: var(--r)
-}
-
-main {
-    padding: 6px 14px
-}
-
+/* ===== Cartões, listas e barras ===== */
 .card {
     background: var(--cd);
     border-radius: 16px;
     padding: 14px;
     margin-bottom: 12px;
     border: 1px solid var(--bd)
-}
-
-h3 {
-    margin: 2px 0 10px;
-    font-size: 15px
-}
-
-.em {
-    text-align: center;
-    color: var(--mu);
-    padding: 30px 10px
 }
 
 .cd {
@@ -212,6 +249,11 @@ h3 {
     font-weight: 700
 }
 
+.x[data-ed] {
+    padding: 6px 8px;
+    font-size: 15px
+}
+
 .bar {
     height: 8px;
     background: var(--bd);
@@ -236,17 +278,22 @@ h3 {
     text-align: right
 }
 
-input,
-select {
-    font: inherit;
-    color: var(--tx);
-    background: var(--bg);
-    border: 1px solid var(--bd);
-    border-radius: 10px;
-    padding: 10px;
-    width: 100%
+.bk {
+    display: flex;
+    gap: 10px
 }
 
+.bk button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--bd);
+    background: var(--bg);
+    color: var(--tx);
+    font-weight: 700
+}
+
+/* ===== Menu inferior e botão + ===== */
 nav {
     position: fixed;
     left: 0;
@@ -297,6 +344,7 @@ nav button.on {
     box-shadow: 0 4px 12px #0005
 }
 
+/* ===== Janela (formulários, histórico, configurações) ===== */
 #m {
     position: fixed;
     inset: 0;
@@ -325,6 +373,22 @@ nav button.on {
     margin-bottom: 10px
 }
 
+input,
+select {
+    font: inherit;
+    color: var(--tx);
+    background: var(--bg);
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    padding: 10px;
+    width: 100%
+}
+
+.c {
+    display: flex;
+    gap: 8px
+}
+
 .seg {
     display: flex;
     gap: 6px
@@ -340,7 +404,8 @@ nav button.on {
     font-weight: 700
 }
 
-.sh[data-t="d"] .seg [data-k="d"] {
+.sh[data-t="d"] .seg [data-k="d"],
+.sh[data-t="c"] .seg [data-k="d"] {
     background: var(--r);
     color: #fff
 }
@@ -350,7 +415,7 @@ nav button.on {
     color: #fff
 }
 
-.sh[data-t="c"] .seg [data-k="c"] {
+.sh[data-t="g"] .seg [data-k="g"] {
     background: var(--pri);
     color: #fff
 }
@@ -375,12 +440,9 @@ nav button.on {
     border-color: transparent
 }
 
-.sh[data-t="d"] .c,
-.sh[data-t="r"] .c {
-    display: none
-}
-
-#sv {
+#sv,
+#ccS,
+#cnS {
     background: var(--pri);
     color: #fff;
     border: 0;
@@ -391,22 +453,90 @@ nav button.on {
     width: 100%
 }
 
-.big {
-    font-size: 26px;
+/* ===== "Repete todos os meses" (cartão com interruptor) ===== */
+label.rc {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--tx);
+    font-weight: 700;
+    transition: background .2s, border-color .2s, color .2s
+}
+
+label.rc small {
+    display: block;
+    color: var(--mu);
+    font-weight: 400;
+    font-size: 12px;
+    margin-top: 2px
+}
+
+label.rc.on {
+    background: var(--pri);
+    border-color: var(--pri);
+    color: #fff
+}
+
+label.rc.on small {
+    color: #ffffffcc
+}
+
+.st {
+    font-style: normal;
+    font-size: 12px;
+    opacity: .75;
+    white-space: nowrap
+}
+
+label.rc.on .st {
+    opacity: 1;
     font-weight: 700
 }
 
-label {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    color: var(--mu)
+input.sw {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 46px;
+    height: 26px;
+    border-radius: 13px;
+    background: var(--bd);
+    position: relative;
+    flex: none;
+    padding: 0;
+    border: 0;
+    transition: background .2s
 }
 
-label input {
-    width: auto
+input.sw::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    transition: left .2s
 }
 
+input.sw:checked {
+    background: var(--g)
+}
+
+input.sw:checked::after {
+    left: 23px
+}
+
+label.rc.on input.sw {
+    background: #ffffff55
+}
+
+/* ===== Aviso (toast) ===== */
 #ts {
     position: fixed;
     left: 50%;
@@ -427,21 +557,7 @@ label input {
     opacity: 1
 }
 
-.bk {
-    display: flex;
-    gap: 10px
-}
-
-.bk button {
-    flex: 1;
-    padding: 12px;
-    border-radius: 12px;
-    border: 1px solid var(--bd);
-    background: var(--bg);
-    color: var(--tx);
-    font-weight: 700
-}
-
+/* ===== Relatório para impressão ===== */
 #rp {
     display: none
 }
@@ -510,167 +626,5 @@ label input {
 
     #rp tr {
         break-inside: avoid
-    }
-}
-
-button:disabled {
-    opacity: .45
-}
-
-.c {
-    display: flex;
-    gap: 8px
-}
-
-input[type="checkbox"] {
-    width: 22px;
-    height: 22px;
-    padding: 0;
-    flex: none;
-    accent-color: var(--g)
-}
-
-label {
-    color: var(--tx)
-}
-
-.lb {
-    color: var(--mu);
-    font-size: 12px;
-    margin-bottom: 4px !important
-}
-
-label.rc {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
-    border: 1px solid var(--bd);
-    border-radius: 12px;
-    background: var(--bg);
-    color: var(--tx);
-    font-weight: 700
-}
-
-label.rc small {
-    display: block;
-    color: var(--mu);
-    font-weight: 400;
-    font-size: 12px;
-    margin-top: 2px
-}
-
-input.sw {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 46px;
-    height: 26px;
-    border-radius: 13px;
-    background: var(--bd);
-    position: relative;
-    flex: none;
-    padding: 0;
-    border: 0;
-    transition: background .2s
-}
-
-input.sw::after {
-    content: "";
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #fff;
-    transition: left .2s
-}
-
-input.sw:checked {
-    background: var(--g)
-}
-
-input.sw:checked::after {
-    left: 23px
-}
-
-label.rc {
-    transition: background .2s, border-color .2s, color .2s
-}
-
-label.rc.on {
-    background: var(--pri);
-    border-color: var(--pri);
-    color: #fff
-}
-
-label.rc.on small {
-    color: #ffffffcc
-}
-
-label.rc.on input.sw {
-    background: #ffffff55
-}
-
-.st {
-    font-style: normal;
-    font-size: 12px;
-    opacity: .75;
-    white-space: nowrap
-}
-
-label.rc.on .st {
-    opacity: 1;
-    font-weight: 700
-}
-
-.x[data-ed] {
-    padding: 6px 8px;
-    font-size: 15px
-}
-
-.sh[data-t="c"] .seg [data-k="d"] {
-    background: var(--r);
-    color: #fff
-}
-
-#ccS {
-    background: var(--pri);
-    color: #fff;
-    border: 0;
-    border-radius: 12px;
-    padding: 14px;
-    font-weight: 700;
-    font-size: 16px;
-    width: 100%
-}
-
-.sh[data-t="g"] .seg [data-k="g"] {
-    background: var(--pri);
-    color: #fff
-}
-
-.gq {
-    color: var(--pri)
-}
-
-.pills .pill b {
-    font-size: 14px
-}
-
-@media(max-width:380px) {
-    .pills {
-        gap: 6px;
-        margin-left: 10px;
-        margin-right: 10px
-    }
-
-    .pills .pill {
-        padding: 8px 9px
-    }
-
-    .pills .pill b {
-        font-size: 12.5px
     }
 }
