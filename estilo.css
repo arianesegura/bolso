@@ -477,8 +477,8 @@ label.rc small {
 }
 
 label.rc.on {
-    background: var(--pri);
-    border-color: var(--pri);
+    background: var(--g);
+    border-color: var(--g);
     color: #fff
 }
 
